@@ -15,16 +15,7 @@ function render(){
  <div class="meta">${t('浙江大学本科生　/　IC Design and EDA','Undergraduate · IC Design and EDA · Zhejiang University')}</div>
  <p>${t('我研究模拟电路仿真与非线性方程求解。我的毕业设计尝试把设计师分析偏置和反馈的经验写进 SPICE 求解器。','I study analog circuit simulation and nonlinear solvers. My undergraduate thesis explores how SPICE can use the bias and feedback relationships that analog designers rely on when analyzing a circuit by hand.')}</p>
  <a class="github" href="https://github.com/JasperWoof">GitHub ↗</a></div>
- <figure><svg viewBox="0 0 440 226" role="slider" tabindex="0" aria-label="${t('调整输入电压，单位毫伏','Input voltage in mV')}" aria-valuemin="-90" aria-valuemax="90">
- <defs><clipPath id="bounds"><rect x="40" y="18" width="360" height="180"/></clipPath><pattern id="grid" width="40" height="30" patternUnits="userSpaceOnUse" x="40" y="18"><path d="M40 0H0V30" fill="none" stroke="#c4cfdb"/></pattern></defs>
- <rect x="40" y="18" width="360" height="180" fill="url(#grid)" stroke="#c4cfdb"/>
- <path d="M220 18V198M40 108H400" stroke="#98a8ba" stroke-dasharray="3 4"/>
- <text x="4" y="22">1.8</text><text x="4" y="112">0.9</text><text x="18" y="201">0</text>
- <text x="40" y="218">−90</text><text x="216" y="218">0</text><text x="400" y="218" text-anchor="end">+90 mV</text>
- <text x="40" y="12">Vout (V)</text><text x="304" y="218">Vin</text>
- ${[1,1.6,2.5,4,7,12].map(a=>'<path d="'+Array.from({length:361},(_,i)=>(i?'L':'M')+(40+i)+' '+(108-90*Math.tanh(a*(i-180)/180)).toFixed(2)).join('')+'" stroke="'+(a===4?'#184fc6':'#9cb9eb')+'" stroke-width="'+(a===4?2.8:1.2)+'" fill="none"/>').join('')}
- <path id="slope" clip-path="url(#bounds)" stroke="#162030" stroke-width="1.5" stroke-dasharray="5 3"/><circle r="5.5" stroke="white" stroke-width="2" fill="#184fc6"/>
- </svg><figcaption><span>${t('直流传输特性 · 示意','DC transfer · model')}</span><output></output></figcaption></figure></header>
+</header>
  <section id="research"><h2><small>01</small>${t('研究项目','Research')}</h2>
  <div class="entry"><div class="row"><h3><a href="#solver">${title}</a></h3></div>
  <p>${t('在 ngspice 中识别电流镜、共源共栅结构和反馈回路。用临时辅助支路引导偏置建立，或先求解降维后的反馈网络，再回到原电路验证直流工作点。','I identify current mirrors, cascodes and feedback loops in ngspice. I use temporary branches to guide biasing or solve a reduced feedback network, then verify the operating point on the original circuit.')}</p>
@@ -53,7 +44,6 @@ function render(){
  }
  const key=Object.hasOwn(pages,hash)?hash:'home'
  q('main').innerHTML=key==='home'?pages.home:'<article>'+pages[key]+'</article>'
- if(key==='home') plot()
  document.title=key==='home'?'Jasper | IC Design and EDA':q('h1').textContent+' | Jasper'
  const section=document.getElementById(hash)
  if(section)section.scrollIntoView();else window.scrollTo(0,0)
@@ -61,20 +51,3 @@ function render(){
 q('button').onclick=()=>{en=!en;history.replaceState(null,'',location.pathname+(en?'?lang=en':'')+location.hash);render()}
 addEventListener('hashchange',render)
 render()
-
-function plot(){
- const svg=q('figure svg'),dot=q('circle')
- let v=0
- function update(mv){
-  v=Math.max(-90,Math.min(90,Math.round(mv)))
-  const u=Math.tanh(4*v/90),x=220+2*v,y=108-90*u,g=40*(1-u*u)
-  const dx=54/Math.hypot(1,g/20),dy=dx*g/20
-  dot.setAttribute('cx',x);dot.setAttribute('cy',y)
-  q('#slope').setAttribute('d',`M${x-dx} ${y+dy}L${x+dx} ${y-dy}`)
-  svg.setAttribute('aria-valuenow',v)
-  q('output').textContent=`${v} mV · Av = ${g.toFixed(1)}`
- }
- svg.onpointerdown=svg.onpointermove=e=>update((new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x-220)/2)
- svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();update(v+(e.key==='ArrowLeft'?-1:1))}}
- update(9)
-}
