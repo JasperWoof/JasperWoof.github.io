@@ -11,20 +11,31 @@ function render(){
  const title='Analog-Assisted DC Solver',book='Approximately Linear Circuits'
  const back='<a class="back" href="#home">'+t('返回首页','Back to home')+'</a>'
  const pages={
- home:`<h1>Jasper</h1>
- <div class="meta">${t('浙江大学 · 集成电路设计与 EDA · 本科生','Undergraduate · IC Design and EDA · Zhejiang University')}</div>
- <p>${t('我主要研究模拟电路仿真和非线性方程求解。目前在做的毕业设计尝试将模拟设计师分析偏置与反馈的经验转化为 SPICE 求解器可以利用的数学关系。','I study analog circuit simulation and nonlinear solvers. My undergraduate thesis explores how SPICE can use the bias and feedback relationships that analog designers rely on when analyzing a circuit by hand.')}</p>
- <h2 id="research">${t('研究项目','Research')}</h2>
- <div class="entry"><div class="row"><h3><a href="#solver">${title}</a></h3><span class="meta">${t('毕业设计 · 进行中','Thesis · In progress')}</span></div>
+ home:`<header><div><h1>Jasper</h1>
+ <div class="meta">${t('浙江大学本科生　/　IC Design and EDA','Undergraduate · IC Design and EDA · Zhejiang University')}</div>
+ <p>${t('我研究模拟电路仿真与非线性方程求解。我的毕业设计尝试把设计师分析偏置和反馈的经验写进 SPICE 求解器。','I study analog circuit simulation and nonlinear solvers. My undergraduate thesis explores how SPICE can use the bias and feedback relationships that analog designers rely on when analyzing a circuit by hand.')}</p>
+ <a class="github" href="https://github.com/JasperWoof">GitHub ↗</a></div>
+ <figure><svg viewBox="0 0 440 226" role="slider" tabindex="0" aria-label="${t('调整输入电压，单位毫伏','Input voltage in mV')}" aria-valuemin="-90" aria-valuemax="90">
+ <defs><clipPath id="bounds"><rect x="40" y="18" width="360" height="180"/></clipPath><pattern id="grid" width="40" height="30" patternUnits="userSpaceOnUse" x="40" y="18"><path d="M40 0H0V30" fill="none" stroke="#c4cfdb"/></pattern></defs>
+ <rect x="40" y="18" width="360" height="180" fill="url(#grid)" stroke="#c4cfdb"/>
+ <path d="M220 18V198M40 108H400" stroke="#98a8ba" stroke-dasharray="3 4"/>
+ <text x="4" y="22">1.8</text><text x="4" y="112">0.9</text><text x="18" y="201">0</text>
+ <text x="40" y="218">−90</text><text x="216" y="218">0</text><text x="400" y="218" text-anchor="end">+90 mV</text>
+ <text x="40" y="12">Vout (V)</text><text x="304" y="218">Vin</text>
+ ${[1,1.6,2.5,4,7,12].map(a=>'<path d="'+Array.from({length:361},(_,i)=>(i?'L':'M')+(40+i)+' '+(108-90*Math.tanh(a*(i-180)/180)).toFixed(2)).join('')+'" stroke="'+(a===4?'#184fc6':'#9cb9eb')+'" stroke-width="'+(a===4?2.8:1.2)+'" fill="none"/>').join('')}
+ <path id="slope" clip-path="url(#bounds)" stroke="#162030" stroke-width="1.5" stroke-dasharray="5 3"/><circle r="5.5" stroke="white" stroke-width="2" fill="#184fc6"/>
+ </svg><figcaption><span>${t('直流传输特性 · 示意','DC transfer · model')}</span><output></output></figcaption></figure></header>
+ <section id="research"><h2><small>01</small>${t('研究项目','Research')}</h2>
+ <div class="entry"><div class="row"><h3><a href="#solver">${title}</a></h3></div>
  <p>${t('在 ngspice 中识别电流镜、共源共栅结构和反馈回路。用临时辅助支路引导偏置建立，或先求解降维后的反馈网络，再回到原电路验证直流工作点。','I identify current mirrors, cascodes and feedback loops in ngspice. I use temporary branches to guide biasing or solve a reduced feedback network, then verify the operating point on the original circuit.')}</p>
- <div class="meta">C · ngspice · Newton–Raphson · KLU</div></div>
- <h2 id="notes">${t('技术笔记','Technical notes')}</h2>
- <div class="entry"><div class="row"><h3><a href="#book">${book}</a></h3><span class="meta">${t('书稿 · 写作中','Work in progress')}</span></div>
- <p>${t('从二端口网络出发，推导放大器模型，讨论变量选择、负载效应和线性近似的适用条件。','A mathematical look at amplifier models, variable choices, loading and the limits of linearization, starting with two-port networks.')}</p>
+ <div class="meta">C　/　ngspice　/　Newton–Raphson　/　KLU</div></div>
+ </section><section id="notes"><h2><small>02</small>${t('技术笔记','Technical notes')}</h2>
+ <div class="entry"><div class="row"><h3><a href="#book">${book}</a></h3></div>
+ <p>${t('这本正在写的书从二端口网络出发，推导放大器模型，讨论变量选择、负载效应和线性近似的适用条件。','My book in progress takes a mathematical look at amplifier models, variable choices, loading and the limits of linearization, starting with two-port networks.')}</p>
  <a href="#loading">${t('选读 · 为什么开路增益不等于带载增益？','Excerpt · How does a load change voltage gain?')}</a></div>
- <h2 id="other">${t('其他项目','Other projects')}</h2>
+ </section><section id="other"><h2><small>03</small>${t('其他项目','Other projects')}</h2><div>
  <p><b>${t('中国高速公路发展史','China’s expressway network')}</b>　${t('整理各路段的通车记录，用地图呈现路网随时间的变化。','Mapping how the network grew from individual road opening records.')}</p>
- <p><b>${t('童年','Childhood')}</b>　${t('个人影像习作，尝试用分镜和剪辑表现音乐节奏。','A personal study of storyboarding and editing to music.')}</p>`,
+ <p><b>${t('童年','Childhood')}</b>　${t('个人影像习作，尝试用分镜和剪辑表现音乐节奏。','A personal study of storyboarding and editing to music.')}</p></div></section>`,
  solver:`<h1>${title}</h1><p class="meta">SPICE · DC operating point</p>
  <p>${t('设计师看到电流镜时，通常先找参考支路，再看哪些支路接受偏置。求解器能否利用这种方向性，在冷启动时更快建立偏置？','Designers trace a mirror from its reference branch to the branches it biases. Can a solver use that directionality to establish bias during a cold start?')}</p>
  <h2>Weak Ties</h2><p>${t('识别偏置结构后，在原电路上临时加入辅助支路。例如，对适合栅压引导的镜像输出管，辅助电流取决于栅漏电压差，只注入输出侧。参考栅极不承担这条辅助支路的电流。','After identifying bias structures, I introduce temporary branches. For a mirror output suitable for gate guidance, the auxiliary current depends on the gate–drain voltage difference and acts only on the output side. The reference gate supplies no auxiliary current.')}</p>
@@ -41,7 +52,8 @@ function render(){
  <p>${t('当下一级输入电阻只有 1 kΩ 时，前一级送到下一级的电压只有开路值的一半。计算级联增益时，每一级都要计入下一级的输入负载。','With a 1 kΩ input resistance in the next stage, only half the open-circuit voltage reaches it. Each stage gain in a cascade must account for the input loading of the following stage.')}</p>${back}`
  }
  const key=Object.hasOwn(pages,hash)?hash:'home'
- q('main').innerHTML=pages[key]
+ q('main').innerHTML=key==='home'?pages.home:'<article>'+pages[key]+'</article>'
+ if(key==='home') plot()
  document.title=key==='home'?'Jasper | IC Design and EDA':q('h1').textContent+' | Jasper'
  const section=document.getElementById(hash)
  if(section)section.scrollIntoView();else window.scrollTo(0,0)
@@ -49,3 +61,20 @@ function render(){
 q('button').onclick=()=>{en=!en;history.replaceState(null,'',location.pathname+(en?'?lang=en':'')+location.hash);render()}
 addEventListener('hashchange',render)
 render()
+
+function plot(){
+ const svg=q('figure svg'),dot=q('circle')
+ let v=0
+ function update(mv){
+  v=Math.max(-90,Math.min(90,Math.round(mv)))
+  const u=Math.tanh(4*v/90),x=220+2*v,y=108-90*u,g=40*(1-u*u)
+  const dx=54/Math.hypot(1,g/20),dy=dx*g/20
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y)
+  q('#slope').setAttribute('d',`M${x-dx} ${y+dy}L${x+dx} ${y-dy}`)
+  svg.setAttribute('aria-valuenow',v)
+  q('output').textContent=`${v} mV · Av = ${g.toFixed(1)}`
+ }
+ svg.onpointerdown=svg.onpointermove=e=>update((new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x-220)/2)
+ svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();update(v+(e.key==='ArrowLeft'?-1:1))}}
+ update(9)
+}
